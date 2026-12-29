@@ -3,12 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASH-Design Recovery Suite — Luxury Garmin Connect IQ Apps</title>
-  <meta name="description" content="Four matched obsidian-glass Garmin Connect IQ recovery apps for 69 modern AMOLED & MIP watches: Hot Tub, Cold Plunge, Sauna, and Red Light." />
-  <meta property="og:title" content="ASH-Design Recovery Suite for Garmin Watches" />
-  <meta property="og:description" content="Hot Tub, Cold Plunge, Sauna, and Red Light — crafted with custom tabular typography, wet-hand controls, and full Garmin Connect FIT integration across 69 watches." />
-  <meta property="og:image" content="assets/ASH_RecoverySuite_Slide.jpg" />
+  <title>ASH-Design Recovery Suite — Hot Tub, Cold Plunge, Sauna &amp; Red Light for Garmin Connect IQ</title>
+  <meta name="description" content="Obsidian-glass Garmin Connect IQ session trackers for 85+ modern Garmin watches: Hot Tub (live now), plus Cold Plunge, Sauna, and Red Light coming soon." />
+  <link rel="canonical" href="https://alandashby.github.io/garmin-recovery-suite/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASH-Design" />
+  <meta property="og:url" content="https://alandashby.github.io/garmin-recovery-suite/" />
+  <meta property="og:title" content="ASH-Design Recovery Suite — Hot Tub, Cold Plunge, Sauna &amp; Red Light for Garmin Connect IQ" />
+  <meta property="og:description" content="Obsidian-glass Garmin Connect IQ apps for 85+ modern Garmin watches. Hot Tub is live now on Connect IQ; Cold Plunge, Sauna, and Red Light are coming soon." />
+  <meta property="og:image" content="https://alandashby.github.io/garmin-recovery-suite/assets/ASH_RecoverySuite_Slide.jpg" />
+  <meta property="og:image:alt" content="ASH-Design Recovery Suite for Garmin Connect IQ featuring Hot Tub, Cold Plunge, Sauna, and Red Light" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ASH-Design Recovery Suite — Hot Tub, Cold Plunge, Sauna &amp; Red Light for Garmin Connect IQ" />
+  <meta name="twitter:description" content="Obsidian-glass Garmin Connect IQ apps for 85+ modern Garmin watches. Hot Tub is live now on Connect IQ; Cold Plunge, Sauna, and Red Light are coming soon." />
+  <meta name="twitter:image" content="https://alandashby.github.io/garmin-recovery-suite/assets/ASH_RecoverySuite_Slide.jpg" />
+  <meta name="twitter:image:alt" content="ASH-Design Recovery Suite for Garmin Connect IQ featuring Hot Tub, Cold Plunge, Sauna, and Red Light" />
+
+  <!--
+    APP AVAILABILITY & STORE CONFIG
+    To flip an app to LIVE, paste its Connect IQ URL into `storeUrl`.
+    Any app with a non-empty `storeUrl` automatically switches from
+    "Coming soon" to a "Get it on Connect IQ" button across the page.
+  -->
+  <script>
+    const SUITE_CONFIG = {
+      hottub: {
+        status: "live",
+        storeUrl: "https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34",
+        price: "$1.99",
+        devices: "85+ Garmin watches (see listing)"
+      },
+      coldplunge: {
+        status: "coming_soon",
+        storeUrl: "",
+        price: "$1.99",
+        devices: "85+ Garmin watches"
+      },
+      sauna: {
+        status: "coming_soon",
+        storeUrl: "",
+        price: "$1.99",
+        devices: "85+ Garmin watches"
+      },
+      redlight: {
+        status: "coming_soon",
+        storeUrl: "",
+        price: "$1.99",
+        devices: "85+ Garmin watches"
+      }
+    };
+  </script>
   <style>
     :root {
       --bg: #05070c;
@@ -165,6 +209,16 @@
     .cta.cyan    { background: linear-gradient(135deg, #38bdf8, #7dd3fc); }
     .cta.gold    { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
     .cta.crimson { background: linear-gradient(135deg, #ff3b3b, #fb7185); color: #fff; }
+    .coming-soon-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
 
     /* Section Headings */
     .section { padding: 34px 0 64px; }
@@ -205,6 +259,55 @@
     .app-card.cyan    .feature-list li::before { color: var(--cyan); }
     .app-card.gold    .feature-list li::before { color: var(--gold); }
     .app-card.crimson .feature-list li::before { color: var(--crimson); }
+    .card-note {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-left: 3px solid rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .app-card.gold .card-note {
+      border-left-color: var(--gold);
+      background: rgba(245, 158, 11, 0.07);
+    }
+    .app-card.crimson .card-note {
+      border-left-color: rgba(255, 59, 59, 0.65);
+    }
+    .screen-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(112px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .screen-thumb {
+      scroll-snap-align: start;
+      background: rgba(5, 7, 12, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px 7px;
+      text-align: center;
+    }
+    .screen-thumb img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .screen-thumb span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
     .card-actions { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .status-note { font-size: 0.8rem; color: var(--muted); }
 
@@ -218,6 +321,20 @@
     }
     .pillar h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .pillar p { font-size: 0.9rem; color: var(--muted); }
+    .callout-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .callout-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .callout-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .callout-card p { font-size: 0.9rem; color: var(--muted); }
 
     /* Compatibility Box */
     .compat-box {
@@ -246,12 +363,33 @@
     }
     footer a { color: #cbd5e1; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+    .footer-disclaimer { margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
 
     @media (max-width: 860px) {
       .app-grid { grid-template-columns: 1fr; }
       .pillars { grid-template-columns: 1fr; }
+      .callout-row { grid-template-columns: 1fr; }
       .suite-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 44px 0 36px; }
+      .kicker { font-size: 0.72rem; letter-spacing: 0.08em; padding: 5px 12px; }
+      .suite-strip { gap: 12px; margin-bottom: 32px; }
+      .strip-card { padding: 14px 10px; }
+      .strip-card img { width: 60px; height: 60px; border-radius: 14px; }
+      .showcase { border-radius: 20px; margin-bottom: 48px; }
+      .showcase-tabs { padding: 14px 12px; gap: 8px; }
+      .tab-btn { padding: 8px 13px; font-size: 0.84rem; }
+      .showcase-bar { padding: 18px 16px; }
+      .showcase-bar .cta, .showcase-bar .coming-soon-badge { width: 100%; justify-content: center; }
+      .section { padding: 26px 0 44px; }
+      .app-card { padding: 20px; }
+      .app-top img { width: 56px; height: 56px; border-radius: 14px; }
+      .card-actions { flex-wrap: wrap; }
+      .compat-box { padding: 20px 16px; }
+      .compat-pills span { font-size: 0.8rem; padding: 6px 11px; }
     }
   </style>
 </head>
@@ -270,7 +408,7 @@
       <nav class="nav-links">
         <a href="#apps">The 4 Apps</a>
         <a href="#dna">Shared Craft</a>
-        <a href="#watches">69 Watches</a>
+        <a href="#watches">85+ Watches</a>
         <a href="mailto:garmin+alandashby@gmail.com">Support</a>
       </nav>
     </div>
@@ -278,32 +416,32 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <div class="kicker">Garmin Connect IQ • 69 Watches • AMOLED &amp; MIP</div>
-      <h1>The <span class="grad-text">ASH-Design</span><br/>Recovery Collection</h1>
+      <div class="kicker">Garmin Connect IQ • 85+ Watches • AMOLED &amp; MIP</div>
+      <h1>The <span class="grad-text">ASH-Design</span><br/>Recovery Suite</h1>
       <p>
-        Individual, purpose-built obsidian-glass apps for your Garmin watch—each sold separately on Connect IQ ($1.99) with custom tabular typography, wet-hand controls, optional breath recovery, and full Garmin Connect FIT telemetry. More recovery apps coming soon.
+        Individual, purpose-built obsidian-glass apps for your Garmin watch with custom tabular typography, wet-hand controls, optional breath cues, and full Garmin Connect FIT telemetry. Hot Tub is live now on Connect IQ ($1.99); Cold Plunge, Sauna, and Red Light are coming soon—each sold separately as it launches.
       </p>
 
       <div class="suite-strip">
-        <a class="strip-card amber" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">
-          <img src="assets/HotTub_icon_500.png" alt="Hot Tub icon" />
+        <a class="strip-card amber" data-strip-app="hottub" data-label="Spa Soak" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">
+          <img src="assets/HotTub_icon_500.png" alt="Hot Tub icon" width="74" height="74" decoding="async" />
           <strong>Hot Tub</strong>
           <span>Spa Soak • $1.99</span>
         </a>
-        <a class="strip-card cyan" href="https://apps.garmin.com/apps/7a8fb471-2977-46bf-ba26-e6e55927cf7c" target="_blank" rel="noopener">
-          <img src="assets/ColdPlunge_icon_500.png" alt="Cold Plunge icon" />
+        <a class="strip-card cyan" data-strip-app="coldplunge" data-label="Ice Bath" href="#card-coldplunge">
+          <img src="assets/ColdPlunge_icon_500.png" alt="Cold Plunge icon" width="74" height="74" decoding="async" />
           <strong>Cold Plunge</strong>
-          <span>Ice Bath • $1.99</span>
+          <span>Ice Bath • Coming soon</span>
         </a>
-        <a class="strip-card gold" href="https://apps.garmin.com/apps/c93c4ce8-61ba-44a7-ac70-542b014052d0" target="_blank" rel="noopener">
-          <img src="assets/Sauna_icon_500.png" alt="Sauna icon" />
+        <a class="strip-card gold" data-strip-app="sauna" data-label="Dry / IR / Steam" href="#card-sauna">
+          <img src="assets/Sauna_icon_500.png" alt="Sauna icon" width="74" height="74" decoding="async" />
           <strong>Sauna</strong>
-          <span>Dry / IR / Steam • $1.99</span>
+          <span>Dry / IR / Steam • Coming soon</span>
         </a>
-        <a class="strip-card crimson" href="https://apps.garmin.com/apps/381b3684-4f8d-4d53-83f4-2de2b05dec26" target="_blank" rel="noopener">
-          <img src="assets/RedLight_icon_500.png" alt="Red Light icon" />
+        <a class="strip-card crimson" data-strip-app="redlight" data-label="660+850nm" href="#card-redlight">
+          <img src="assets/RedLight_icon_500.png" alt="Red Light icon" width="74" height="74" decoding="async" />
           <strong>Red Light</strong>
-          <span>Photobiomodulation • $1.99</span>
+          <span>660+850nm • Coming soon</span>
         </a>
       </div>
 
@@ -315,16 +453,18 @@
           <button class="tab-btn" data-app="redlight" role="tab" aria-selected="false">Red Light</button>
         </div>
         <div class="showcase-stage">
-          <img id="heroImg" src="assets/HotTub_hero_1440x720.jpg" alt="Hot Tub Garmin Watch Showcase" />
+          <img id="heroImg" src="assets/HotTub_hero_1440x720.jpg" alt="Hot Tub Garmin Watch Showcase" width="1440" height="720" fetchpriority="high" decoding="async" />
         </div>
         <div class="showcase-bar">
           <div style="text-align:left">
             <h2 id="heroTitle">Hot Tub — Luxury Spa Soak Tracker</h2>
             <p id="heroSub">Auto-stabilized water temp lock, 3-page telemetry carousel, live WATCH temp, and 2-min breathing HR recovery.</p>
           </div>
-          <a id="heroCta" class="cta amber" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">
-            Get on Connect IQ ($1.99) →
-          </a>
+          <div id="heroAction">
+            <a class="cta amber" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">
+              Get it on Connect IQ
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -332,40 +472,48 @@
     <section id="apps" class="section">
       <div class="section-head">
         <h2>Individual Apps. One Cohesive Design Language.</h2>
-        <p>Each app is an independent Connect IQ download ($1.99 each, sold separately) sharing the same dark-glass ergonomics, wet-lock safety, custom menus, 7-day habit Glance, and 10-session Logbook—with more recovery apps on the way.</p>
+        <p>Each app is an independent Connect IQ download, sold separately as it launches. Hot Tub is live now ($1.99), with Cold Plunge, Sauna, and Red Light coming soon—all sharing the same dark-glass ergonomics, wet-lock safety, custom menus, 7-day habit Glance, and 10-session Logbook.</p>
       </div>
 
       <div class="app-grid">
-        <article class="app-card amber">
+        <article id="card-hottub" class="app-card amber" data-card-app="hottub" data-theme="amber">
           <div class="app-top">
-            <img src="assets/HotTub_icon_500.png" alt="Hot Tub" />
+            <img src="assets/HotTub_icon_500.png" alt="Hot Tub" width="68" height="68" loading="lazy" decoding="async" />
             <div class="app-title">
               <h3>Hot Tub</h3>
               <div class="app-meta">Spa Amber • Candlelight • Red Shift</div>
             </div>
-            <span class="badge-price">$1.99</span>
+            <span class="badge-price" data-role="price">$1.99</span>
           </div>
-          <p>Turn every warm soak into effortless Garmin Connect recovery data with auto-stabilized water temperature detection and night-safe controls.</p>
+          <p>Turn every warm soak into effortless Garmin Connect session data with auto-stabilized water temperature detection and night-safe controls.</p>
           <ul class="feature-list">
             <li>Open &amp; Timed presets (5–60 min) with Extend +5 min and contrast rounds</li>
             <li>Swept 95°F–106°F Water Temp Picker + live WATCH sensor temperature</li>
             <li>3-page carousel (Telemetry, Live HR &amp; Temp Trends, Zen Dim)</li>
-            <li>2-minute guided breathing HR Recovery Drop + 5 custom FIT fields</li>
+            <li>2-minute guided breathing HR Recovery Drop (with Breath Alerts toggle) + 5 FIT fields</li>
           </ul>
+          <div class="screen-strip" aria-label="Hot Tub watch screens">
+            <div class="screen-thumb"><img src="assets/screens/hottub_1_ready.jpg" alt="Hot Tub Ready screen" width="140" height="140" loading="lazy" decoding="async" /><span>Ready</span></div>
+            <div class="screen-thumb"><img src="assets/screens/hottub_2_active.jpg" alt="Hot Tub Active soak screen" width="140" height="140" loading="lazy" decoding="async" /><span>Active</span></div>
+            <div class="screen-thumb"><img src="assets/screens/hottub_3_trends.jpg" alt="Hot Tub Live Trends screen" width="140" height="140" loading="lazy" decoding="async" /><span>Trends</span></div>
+            <div class="screen-thumb"><img src="assets/screens/hottub_4_summary.jpg" alt="Hot Tub Summary screen" width="140" height="140" loading="lazy" decoding="async" /><span>Summary</span></div>
+          </div>
           <div class="card-actions">
-            <span class="status-note">69 Garmin Watches</span>
-            <a class="cta amber" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">Connect IQ Store →</a>
+            <span class="status-note" data-role="devices">85+ Garmin watches (see listing)</span>
+            <div data-role="cta">
+              <a class="cta amber" href="https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34" target="_blank" rel="noopener">Get it on Connect IQ</a>
+            </div>
           </div>
         </article>
 
-        <article class="app-card cyan">
+        <article id="card-coldplunge" class="app-card cyan" data-card-app="coldplunge" data-theme="cyan">
           <div class="app-top">
-            <img src="assets/ColdPlunge_icon_500.png" alt="Cold Plunge" />
+            <img src="assets/ColdPlunge_icon_500.png" alt="Cold Plunge" width="68" height="68" loading="lazy" decoding="async" />
             <div class="app-title">
               <h3>Cold Plunge</h3>
               <div class="app-meta">Glacier Cyan • Nordic Dusk • Red Shift</div>
             </div>
-            <span class="badge-price">$1.99</span>
+            <span class="badge-price" data-role="price" hidden>$1.99</span>
           </div>
           <p>Engineered for ice baths and cold-water immersion with seconds-first presets, reverse-cooling auto-lock, and weekly Søberg cold-dose tracking.</p>
           <ul class="feature-list">
@@ -374,53 +522,83 @@
             <li>Toggleable Breath Alerts for 30s Cold-Shock &amp; 2-min Natural Rewarm</li>
             <li>11 min/week Søberg dose goal on Ready, Summary &amp; 7-Day Habit Glance</li>
           </ul>
+          <div class="screen-strip" aria-label="Cold Plunge watch screens">
+            <div class="screen-thumb"><img src="assets/screens/coldplunge_1_ready.jpg" alt="Cold Plunge Ready screen" width="140" height="140" loading="lazy" decoding="async" /><span>Ready</span></div>
+            <div class="screen-thumb"><img src="assets/screens/coldplunge_2_active.jpg" alt="Cold Plunge Active plunge screen" width="140" height="140" loading="lazy" decoding="async" /><span>Active</span></div>
+            <div class="screen-thumb"><img src="assets/screens/coldplunge_3_trends.jpg" alt="Cold Plunge Live Trends screen" width="140" height="140" loading="lazy" decoding="async" /><span>Trends</span></div>
+            <div class="screen-thumb"><img src="assets/screens/coldplunge_4_summary.jpg" alt="Cold Plunge Summary screen" width="140" height="140" loading="lazy" decoding="async" /><span>Summary</span></div>
+          </div>
           <div class="card-actions">
-            <span class="status-note">69 Garmin Watches</span>
-            <a class="cta cyan" href="https://apps.garmin.com/apps/7a8fb471-2977-46bf-ba26-e6e55927cf7c" target="_blank" rel="noopener">Connect IQ Store →</a>
+            <span class="status-note" data-role="devices">85+ Garmin watches</span>
+            <div data-role="cta">
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
           </div>
         </article>
 
-        <article class="app-card gold">
+        <article id="card-sauna" class="app-card gold" data-card-app="sauna" data-theme="gold">
           <div class="app-top">
-            <img src="assets/Sauna_icon_500.png" alt="Sauna" />
+            <img src="assets/Sauna_icon_500.png" alt="Sauna" width="68" height="68" loading="lazy" decoding="async" />
             <div class="app-title">
               <h3>Sauna</h3>
               <div class="app-meta">Cedar Hearth • Nordic Birch • Red Shift</div>
             </div>
-            <span class="badge-price">$1.99</span>
+            <span class="badge-price" data-role="price" hidden>$1.99</span>
           </div>
-          <p>Purpose-built for Finnish dry, infrared, and steam saunas with multi-round contrast laps, thermal cardio HR alerts, and rehydration estimates.</p>
+          <p>Purpose-built for Finnish dry, infrared, and steam saunas with multi-round contrast laps, high heart-rate alerts, and hydration estimates.</p>
           <ul class="feature-list">
             <li>Finnish Dry (185°F), Infrared (145°F), and Steam (115°F) modes</li>
             <li>Swept 100°F–220°F Cabin Temp Picker + live WATCH heat notice (≥135°F)</li>
-            <li>Customizable High HR Alert, 5-min check-ins &amp; rehydration (~oz / ~ml)</li>
+            <li>Customizable High HR Alert, 5-min check-ins &amp; hydration estimate (~oz / ~ml)</li>
             <li>2-min Cool-Down Lotus with on-watch &amp; mobile Breath Alerts toggle</li>
           </ul>
+          <div class="card-note">
+            <strong>Watch heat note:</strong> Sauna heat can exceed a watch's rated operating temperature. Check your watch model's specs and limit exposure. The app displays a watch-heat notice when the sensor reads ≥135°F.
+          </div>
+          <div class="screen-strip" aria-label="Sauna watch screens">
+            <div class="screen-thumb"><img src="assets/screens/sauna_1_ready.jpg" alt="Sauna Ready screen" width="140" height="140" loading="lazy" decoding="async" /><span>Ready</span></div>
+            <div class="screen-thumb"><img src="assets/screens/sauna_2_active.jpg" alt="Sauna Active screen" width="140" height="140" loading="lazy" decoding="async" /><span>Active</span></div>
+            <div class="screen-thumb"><img src="assets/screens/sauna_3_trends.jpg" alt="Sauna Live Trends screen" width="140" height="140" loading="lazy" decoding="async" /><span>Trends</span></div>
+            <div class="screen-thumb"><img src="assets/screens/sauna_4_summary.jpg" alt="Sauna Summary screen" width="140" height="140" loading="lazy" decoding="async" /><span>Summary</span></div>
+          </div>
           <div class="card-actions">
-            <span class="status-note">69 Garmin Watches</span>
-            <a class="cta gold" href="https://apps.garmin.com/apps/c93c4ce8-61ba-44a7-ac70-542b014052d0" target="_blank" rel="noopener">Connect IQ Store →</a>
+            <span class="status-note" data-role="devices">85+ Garmin watches</span>
+            <div data-role="cta">
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
           </div>
         </article>
 
-        <article class="app-card crimson">
+        <article id="card-redlight" class="app-card crimson" data-card-app="redlight" data-theme="crimson">
           <div class="app-top">
-            <img src="assets/RedLight_icon_500.png" alt="Red Light" />
+            <img src="assets/RedLight_icon_500.png" alt="Red Light" width="68" height="68" loading="lazy" decoding="async" />
             <div class="app-title">
               <h3>Red Light</h3>
               <div class="app-meta">Crimson Ruby • Infrared Dusk • Stealth Red</div>
             </div>
-            <span class="badge-price">$1.99</span>
+            <span class="badge-price" data-role="price" hidden>$1.99</span>
           </div>
-          <p>Precision photobiomodulation tracking with wavelength selection, live J/cm² optical energy dosing, and a midpoint rotate cue.</p>
+          <p>Session timer and exposure log for red and near-infrared light panels, with wavelength selection, estimated J/cm² dose tracking, and a midpoint rotate cue.</p>
           <ul class="feature-list">
             <li>RED + NIR (660+850nm), RED 660nm, NIR 850nm &amp; PULSE 40Hz modes</li>
-            <li>Target Body Zone + Panel Irradiance (50–200 mW/cm²) → live J/cm² dose</li>
+            <li>Body Zone + Panel Irradiance (50–200 mW/cm²) → estimated J/cm² dose</li>
             <li>Halfway Rotate / Flip Alert with 6-o'clock 50% progress bezel notch</li>
             <li>Stealth Red darkroom theme, Zen Dim goggle mode &amp; Breath Alerts toggle</li>
           </ul>
+          <div class="card-note">
+            For tracking only. Not a medical device.
+          </div>
+          <div class="screen-strip" aria-label="Red Light watch screens">
+            <div class="screen-thumb"><img src="assets/screens/redlight_1_ready.jpg" alt="Red Light Ready screen" width="140" height="140" loading="lazy" decoding="async" /><span>Ready</span></div>
+            <div class="screen-thumb"><img src="assets/screens/redlight_2_active.jpg" alt="Red Light Active screen" width="140" height="140" loading="lazy" decoding="async" /><span>Active</span></div>
+            <div class="screen-thumb"><img src="assets/screens/redlight_3_picker.jpg" alt="Red Light Wavelength picker screen" width="140" height="140" loading="lazy" decoding="async" /><span>Spectrum</span></div>
+            <div class="screen-thumb"><img src="assets/screens/redlight_4_summary.jpg" alt="Red Light Summary screen" width="140" height="140" loading="lazy" decoding="async" /><span>Summary</span></div>
+          </div>
           <div class="card-actions">
-            <span class="status-note">69 Garmin Watches</span>
-            <a class="cta crimson" href="https://apps.garmin.com/apps/381b3684-4f8d-4d53-83f4-2de2b05dec26" target="_blank" rel="noopener">Connect IQ Store →</a>
+            <span class="status-note" data-role="devices">85+ Garmin watches</span>
+            <div data-role="cta">
+              <span class="coming-soon-badge">Coming soon</span>
+            </div>
           </div>
         </article>
       </div>
@@ -442,7 +620,17 @@
         </div>
         <div class="pillar">
           <h3>Rich Garmin Connect FIT Data</h3>
-          <p>Each app writes clean GPS-free recovery sessions with 5 custom FIT fields—charts, temperatures, optical dose, peak HR, and HR recovery drop.</p>
+          <p>Each app writes clean GPS-free session logs with 5 custom FIT fields—charts, temperatures, J/cm² dose, peak HR, and HR recovery drop.</p>
+        </div>
+      </div>
+      <div class="callout-row">
+        <div class="callout-card">
+          <h3>Built for Contrast Routines</h3>
+          <p>Pair <strong>Sauna + Cold Plunge</strong> or <strong>Hot Tub + Cold Plunge</strong> with identical button layouts, wet-lock safety, round laps, and independent 7-day habit Glances—without digging through menus between rounds.</p>
+        </div>
+        <div class="callout-card">
+          <h3>Tip: Auto-Naming in Garmin Connect</h3>
+          <p>Garmin Connect may label indoor FIT sessions as <em>"Meditation"</em> by default. In Garmin Connect → <strong>Account Settings → Display Preferences → Activity Name</strong>, choose <strong>Location &amp; Device Activity Name</strong> so each session shows its app title automatically.</p>
         </div>
       </div>
     </section>
@@ -450,21 +638,20 @@
     <section id="watches" class="section">
       <div class="compat-box">
         <div class="section-head" style="margin-bottom:10px">
-          <h2>69 Modern Garmin Watches Supported</h2>
-          <p>Native launcher icons, bespoke AMOLED dark-glass themes, and high-contrast 64-color MIP palettes across every supported family.</p>
+          <h2>Supports 85+ Modern Garmin Watches</h2>
+          <p>Check each Connect IQ store listing to confirm compatibility for your watch model. Built with native launcher icons, bespoke AMOLED dark-glass themes, and high-contrast 64-color MIP palettes across supported families.</p>
         </div>
         <div class="compat-pills">
           <span>Descent Mk3 / Mk3i / G2</span>
-          <span>fēnix 7 / 7 Pro / 8 / 8 Solar / E</span>
+          <span>fēnix 7 / 7 Pro / 8 / 8 Pro / 8 Solar / 9 / 9 Pro / E</span>
           <span>epix Gen 2 / Pro</span>
-          <span>Forerunner 165 / 255 / 265 / 570 / 955 / 965 / 970</span>
+          <span>Forerunner 70 / 165 / 170 / 255 / 265 / 570 / 955 / 965 / 970</span>
           <span>Venu 2 / 3 / 4</span>
           <span>vívoactive 5 / 6</span>
-          <span>Enduro 3</span>
-          <span>tactix 7 / 8</span>
+          <span>Enduro 3 / 4</span>
           <span>Instinct 3 AMOLED</span>
-          <span>Approach S50 / S70</span>
-          <span>D2 Mach / Air</span>
+          <span>Approach S50 / S70 / S72</span>
+          <span>D2 Air X10 / Mach 1 / Mach 2</span>
           <span>MARQ Gen 2 / Gen 3</span>
         </div>
       </div>
@@ -477,6 +664,9 @@
       <p style="margin-top:6px">
         Questions or feature requests? <a href="mailto:garmin+alandashby@gmail.com">garmin+alandashby@gmail.com</a>
       </p>
+      <p class="footer-disclaimer">
+        All ASH-Design apps are for personal session tracking and informational use only. Not a medical device.
+      </p>
     </div>
   </footer>
 
@@ -486,54 +676,121 @@
         img: "assets/HotTub_hero_1440x720.jpg",
         title: "Hot Tub — Luxury Spa Soak Tracker",
         sub: "Auto-stabilized water temp lock, 3-page telemetry carousel, live WATCH temp, and 2-min breathing HR recovery.",
-        url: "https://apps.garmin.com/apps/a1da7397-3067-42e0-8a70-b7e3ed0a2e34",
-        cls: "cta amber"
+        theme: "amber"
       },
       coldplunge: {
         img: "assets/ColdPlunge_hero_1440x720.jpg",
         title: "Cold Plunge — Ice Bath & Weekly Søberg Dose",
         sub: "Seconds-first presets, 32°F–60°F swept ice gauge, reverse-cooling auto-lock, and optional Breath Alerts.",
-        url: "https://apps.garmin.com/apps/7a8fb471-2977-46bf-ba26-e6e55927cf7c",
-        cls: "cta cyan"
+        theme: "cyan"
       },
       sauna: {
         img: "assets/Sauna_hero_1440x720.jpg",
         title: "Sauna — Finnish Dry, Infrared & Steam Tracker",
-        sub: "100°F–220°F cabin temp picker, multi-round laps, High HR guard, rehydration estimate, and 2-min Cool-Down.",
-        url: "https://apps.garmin.com/apps/c93c4ce8-61ba-44a7-ac70-542b014052d0",
-        cls: "cta gold"
+        sub: "100°F–220°F cabin temp picker, watch-heat notice (≥135°F), multi-round laps, High HR alert, and 2-min Cool-Down.",
+        theme: "gold"
       },
       redlight: {
         img: "assets/RedLight_hero_1440x720.jpg",
-        title: "Red Light — Photobiomodulation & Optical Dose",
-        sub: "660+850nm / 660nm / 850nm / 40Hz wavelength modes, live J/cm² dose calculator, and Halfway Rotate alert.",
-        url: "https://apps.garmin.com/apps/381b3684-4f8d-4d53-83f4-2de2b05dec26",
-        cls: "cta crimson"
+        title: "Red Light — Session Timer & J/cm² Dose Tracker",
+        sub: "660+850nm / 660nm / 850nm / 40Hz wavelength logging, estimated J/cm² dose, and Halfway Rotate cue. For tracking only. Not a medical device.",
+        theme: "crimson"
       }
     };
+
+    function isAppLive(cfg) {
+      return Boolean(cfg && cfg.storeUrl && cfg.storeUrl.trim().length > 0);
+    }
+
+    function renderAction(container, cfg, theme) {
+      if (isAppLive(cfg)) {
+        container.innerHTML = "";
+        const link = document.createElement("a");
+        link.className = "cta " + theme;
+        link.href = cfg.storeUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Get it on Connect IQ";
+        container.appendChild(link);
+      } else {
+        container.innerHTML = "";
+        const badge = document.createElement("span");
+        badge.className = "coming-soon-badge";
+        badge.textContent = "Coming soon";
+        container.appendChild(badge);
+      }
+    }
+
+    // Hydrate top 4-icon strip from SUITE_CONFIG
+    document.querySelectorAll("[data-strip-app]").forEach(el => {
+      const key = el.dataset.stripApp;
+      const cfg = SUITE_CONFIG[key];
+      const label = el.dataset.label || "";
+      const subSpan = el.querySelector("span");
+      if (isAppLive(cfg)) {
+        el.href = cfg.storeUrl;
+        el.target = "_blank";
+        el.rel = "noopener";
+        if (subSpan) subSpan.textContent = label + " • " + cfg.price;
+      } else {
+        el.href = "#card-" + key;
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+        if (subSpan) subSpan.textContent = label + " • Coming soon";
+      }
+    });
+
+    // Hydrate detail cards from SUITE_CONFIG
+    document.querySelectorAll("[data-card-app]").forEach(card => {
+      const key = card.dataset.cardApp;
+      const theme = card.dataset.theme;
+      const cfg = SUITE_CONFIG[key];
+      const priceEl = card.querySelector('[data-role="price"]');
+      const devicesEl = card.querySelector('[data-role="devices"]');
+      const ctaEl = card.querySelector('[data-role="cta"]');
+
+      if (priceEl) {
+        if (isAppLive(cfg)) {
+          priceEl.textContent = cfg.price;
+          priceEl.hidden = false;
+        } else {
+          priceEl.hidden = true;
+        }
+      }
+      if (devicesEl && cfg.devices) {
+        devicesEl.textContent = cfg.devices;
+      }
+      if (ctaEl) {
+        renderAction(ctaEl, cfg, theme);
+      }
+    });
 
     const buttons = document.querySelectorAll(".tab-btn");
     const heroImg = document.getElementById("heroImg");
     const heroTitle = document.getElementById("heroTitle");
     const heroSub = document.getElementById("heroSub");
-    const heroCta = document.getElementById("heroCta");
+    const heroAction = document.getElementById("heroAction");
+
+    function selectShowcase(key) {
+      const data = APPS[key];
+      const cfg = SUITE_CONFIG[key];
+      buttons.forEach(b => {
+        const active = b.dataset.app === key;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      heroImg.src = data.img;
+      heroImg.alt = data.title;
+      heroTitle.textContent = data.title;
+      heroSub.textContent = data.sub;
+      renderAction(heroAction, cfg, data.theme);
+    }
 
     buttons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.app;
-        const data = APPS[key];
-        buttons.forEach(b => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", b === btn ? "true" : "false");
-        });
-        heroImg.src = data.img;
-        heroImg.alt = data.title;
-        heroTitle.textContent = data.title;
-        heroSub.textContent = data.sub;
-        heroCta.href = data.url;
-        heroCta.className = data.cls;
-      });
+      btn.addEventListener("click", () => selectShowcase(btn.dataset.app));
     });
+
+    selectShowcase("hottub");
   </script>
 </body>
 </html>
